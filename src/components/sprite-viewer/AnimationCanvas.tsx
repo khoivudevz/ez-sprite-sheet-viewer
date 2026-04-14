@@ -15,11 +15,8 @@ export default function AnimationCanvas() {
   const [zoom, setZoom] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
 
-  const imageUrl = useSpriteSheetStore((s) => s.imageUrl)
-  const frameWidth = useSpriteSheetStore((s) => s.frameWidth)
-  const frameHeight = useSpriteSheetStore((s) => s.frameHeight)
-  const cols = useSpriteSheetStore((s) => s.cols)
-  const currentFrame = useSpriteSheetStore((s) => s.currentFrame)
+  const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === s.activeTabId)!)
+  const { imageUrl, frameWidth, frameHeight, cols, currentFrame } = activeTab
 
   // ── Draw ───────────────────────────────────────────────────
   const drawFrame = useCallback(() => {

@@ -7,18 +7,21 @@ import { useSpriteSheetStore } from '@/store/sprite-sheet-store'
  * Handles loop / stop behaviour automatically.
  */
 export function useSpriteAnimation() {
-  const isPlaying = useSpriteSheetStore((s) => s.isPlaying)
-  const fps = useSpriteSheetStore((s) => s.fps)
-  const loop = useSpriteSheetStore((s) => s.loop)
-  const totalFrames = useSpriteSheetStore((s) => s.totalFrames)
+  const activeTabId = useSpriteSheetStore((s) => s.activeTabId)
+  const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === activeTabId)!)
+  const { isPlaying, fps, loop, totalFrames } = activeTab
+
   const setCurrentFrame = useSpriteSheetStore((s) => s.setCurrentFrame)
   const stop = useSpriteSheetStore((s) => s.stop)
-  const currentFrameRef = useRef(useSpriteSheetStore.getState().currentFrame)
+  const currentFrameRef = useRef(activeTab.currentFrame)
 
   // Keep ref in sync without causing re-renders
   useEffect(() => {
     return useSpriteSheetStore.subscribe((state) => {
-      currentFrameRef.current = state.currentFrame
+      const tab = state.tabs.find((t) => t.id === state.activeTabId)
+      if (tab) {
+        currentFrameRef.current = tab.currentFrame
+      }
     })
   }, [])
 

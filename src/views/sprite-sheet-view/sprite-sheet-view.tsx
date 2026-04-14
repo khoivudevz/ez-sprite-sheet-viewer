@@ -6,6 +6,7 @@ import DropZone from '@/components/sprite-viewer/DropZone'
 import FrameGallery from '@/components/sprite-viewer/FrameGallery'
 import PlaybackControls from '@/components/sprite-viewer/PlaybackControls'
 import Sidebar from '@/components/sprite-viewer/Sidebar'
+import Tabs from '@/components/sprite-viewer/Tabs'
 import styles from './sprite-sheet-view.module.css'
 
 export default function SpriteSheetView() {
@@ -14,7 +15,8 @@ export default function SpriteSheetView() {
 	// Register global hotkeys (Space = play/pause, L = loop)
 	useHotkeys()
 
-	const imageUrl = useSpriteSheetStore((s) => s.imageUrl)
+	const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === s.activeTabId)!)
+	const imageUrl = activeTab.imageUrl
 
 	return (
 		<div className={styles.root}>
@@ -76,6 +78,7 @@ export default function SpriteSheetView() {
 					</span>
 				</a>
 			</header>
+			<Tabs />
 
 			{/* ── Three-column layout ── */}
 			<div className={styles.workspace}>

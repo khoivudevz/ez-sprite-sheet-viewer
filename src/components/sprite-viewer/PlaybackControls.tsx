@@ -2,12 +2,8 @@ import { useSpriteSheetStore } from '@/store/sprite-sheet-store'
 import styles from './PlaybackControls.module.css'
 
 export default function PlaybackControls() {
-  const isPlaying = useSpriteSheetStore((s) => s.isPlaying)
-  const loop = useSpriteSheetStore((s) => s.loop)
-  const fps = useSpriteSheetStore((s) => s.fps)
-  const currentFrame = useSpriteSheetStore((s) => s.currentFrame)
-  const totalFrames = useSpriteSheetStore((s) => s.totalFrames)
-  const imageUrl = useSpriteSheetStore((s) => s.imageUrl)
+  const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === s.activeTabId)!)
+  const { isPlaying, loop, fps, currentFrame, totalFrames, imageUrl } = activeTab
   const play = useSpriteSheetStore((s) => s.play)
   const stop = useSpriteSheetStore((s) => s.stop)
   const toggleLoop = useSpriteSheetStore((s) => s.toggleLoop)

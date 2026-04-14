@@ -39,15 +39,19 @@ function NumberInput({ id, label, value, min = 1, max, onChange, badge }: Number
 export default function Sidebar() {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const imageUrl = useSpriteSheetStore((s) => s.imageUrl)
-  const imageName = useSpriteSheetStore((s) => s.imageName)
-  const imageWidth = useSpriteSheetStore((s) => s.imageWidth)
-  const imageHeight = useSpriteSheetStore((s) => s.imageHeight)
-  const frameWidth = useSpriteSheetStore((s) => s.frameWidth)
-  const frameHeight = useSpriteSheetStore((s) => s.frameHeight)
-  const rows = useSpriteSheetStore((s) => s.rows)
-  const cols = useSpriteSheetStore((s) => s.cols)
-  const autoDetected = useSpriteSheetStore((s) => s.autoDetected)
+  const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === s.activeTabId)!)
+  const {
+    imageUrl,
+    imageName,
+    imageWidth,
+    imageHeight,
+    frameWidth,
+    frameHeight,
+    rows,
+    cols,
+    autoDetected,
+  } = activeTab
+
   const setImage = useSpriteSheetStore((s) => s.setImage)
   const setFrameConfig = useSpriteSheetStore((s) => s.setFrameConfig)
 

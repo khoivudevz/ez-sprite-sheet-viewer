@@ -78,14 +78,17 @@ function FrameThumb({
 }
 
 export default function FrameGallery() {
-  const imageUrl = useSpriteSheetStore((s) => s.imageUrl)
-  const frameWidth = useSpriteSheetStore((s) => s.frameWidth)
-  const frameHeight = useSpriteSheetStore((s) => s.frameHeight)
-  const rows = useSpriteSheetStore((s) => s.rows)
-  const cols = useSpriteSheetStore((s) => s.cols)
-  const totalFrames = useSpriteSheetStore((s) => s.totalFrames)
-  const currentFrame = useSpriteSheetStore((s) => s.currentFrame)
-  const selectedFrame = useSpriteSheetStore((s) => s.selectedFrame)
+  const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === s.activeTabId)!)
+  const {
+    imageUrl,
+    frameWidth,
+    frameHeight,
+    rows,
+    cols,
+    totalFrames,
+    currentFrame,
+    selectedFrame,
+  } = activeTab
   const selectFrame = useSpriteSheetStore((s) => s.selectFrame)
 
   if (!imageUrl) {

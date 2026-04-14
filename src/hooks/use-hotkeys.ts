@@ -7,8 +7,8 @@ import { useSpriteSheetStore } from '@/store/sprite-sheet-store'
  *   L     → toggle loop
  */
 export function useHotkeys() {
-  const imageUrl = useSpriteSheetStore((s) => s.imageUrl)
-  const isPlaying = useSpriteSheetStore((s) => s.isPlaying)
+  const activeTab = useSpriteSheetStore((s) => s.tabs.find((t) => t.id === s.activeTabId)!)
+  const { imageUrl, isPlaying } = activeTab
   const play = useSpriteSheetStore((s) => s.play)
   const stop = useSpriteSheetStore((s) => s.stop)
   const toggleLoop = useSpriteSheetStore((s) => s.toggleLoop)
