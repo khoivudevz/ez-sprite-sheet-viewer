@@ -1,0 +1,104 @@
+.gallery {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-300);
+  border-left: 1px solid var(--border-primary);
+  height: 100%;
+  overflow: hidden;
+}
+
+.galleryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.frameCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  background: var(--color-surface-400);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-pill);
+  padding: 1px 7px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-200);
+  border: 1.5px solid var(--border-primary);
+  border-radius: var(--radius-comfortable);
+  padding: 3px;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+  outline: none;
+  overflow: hidden;
+}
+
+.thumb:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-ambient);
+  transform: scale(1.03);
+}
+
+.thumb.active {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(245, 78, 0, 0.2);
+}
+
+.thumb.selected {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px rgba(207, 45, 86, 0.2);
+}
+
+.thumbCanvas {
+  width: 64px;
+  height: 64px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 2px;
+}
+
+.thumbIndex {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.6;
+  padding: 24px 16px;
+}

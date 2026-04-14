@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+
+/* ─── Font Faces ─────────────────────────────────────────── */
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('/fonts/CursorGothic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('/fonts/CursorGothic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('/fonts/CursorGothic-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('/fonts/CursorGothic-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'jjannon';
+  src: url('/fonts/Jannon-Text-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IoskeleyMono';
+  src: url('/fonts/IoskeleyMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IoskeleyMono';
+  src: url('/fonts/IoskeleyMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IoskeleyMono';
+  src: url('/fonts/IoskeleyMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IoskeleyMono';
+  src: url('/fonts/IoskeleyMono-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens — Dark Warm Theme (default) ─────────── */
+:root {
+  /* Dark warm surfaces — charcoal with a slight warm/yellow undertone */
+  --color-bg:          #141412;
+  --color-surface-100: #1c1b18;
+  --color-surface-200: #1c1b18;
+  --color-surface-300: #232220;
+  --color-surface-400: #2a2927;
+  --color-surface-500: #31302d;
+
+  /* Text — warm cream on dark */
+  --color-text:          #f0efe9;
+  --color-text-secondary: rgba(240, 239, 233, 0.55);
+  --color-text-muted:     rgba(240, 239, 233, 0.35);
+  --color-text-disabled:  rgba(240, 239, 233, 0.2);
+
+  /* Accent / semantic — unchanged */
+  --color-accent:  #f54e00;
+  --color-gold:    #c08532;
+  --color-error:   #cf2d56;
+  --color-success: #1f8a65;
+
+  /* Borders — warm white at low alpha */
+  --border-primary: rgba(240, 239, 233, 0.08);
+  --border-medium:  rgba(240, 239, 233, 0.15);
+  --border-strong:  rgba(240, 239, 233, 0.4);
+  --border-solid:   #f0efe9;
+
+  /* Shadows — deeper on dark */
+  --shadow-card: rgba(0, 0, 0, 0.5) 0px 28px 70px,
+    rgba(0, 0, 0, 0.35) 0px 14px 32px,
+    rgba(240, 239, 233, 0.06) 0px 0px 0px 1px;
+  --shadow-ambient: rgba(0, 0, 0, 0.15) 0px 0px 16px,
+    rgba(0, 0, 0, 0.1) 0px 0px 8px;
+  --shadow-focus: rgba(245, 78, 0, 0.25) 0px 0px 0px 3px;
+  --shadow-elevated: rgba(0, 0, 0, 0.5) 0px 28px 70px,
+    rgba(0, 0, 0, 0.35) 0px 14px 32px;
+
+  /* Typography */
+  --font-display: 'CursorGothic', system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body:    'jjannon', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono:    'IoskeleyMono', 'ui-monospace', 'SFMono-Regular', Menlo, Monaco,
+    Consolas, 'Courier New', monospace;
+  --font-ui:      system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Radius */
+  --radius-micro:       1.5px;
+  --radius-sm:          2px;
+  --radius-md:          3px;
+  --radius-std:         4px;
+  --radius-comfortable: 8px;
+  --radius-featured:    10px;
+  --radius-pill:        9999px;
+
+  /* Spacing */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Transitions */
+  --transition-color:  color 150ms ease, background-color 150ms ease;
+  --transition-shadow: box-shadow 200ms ease;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-300);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* ─── Utility Classes ────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ─── Button Base ────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  transition: var(--transition-color), var(--transition-shadow);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  box-shadow: var(--shadow-focus);
+}
+
+.btn-primary {
+  background: var(--color-surface-300);
+  color: var(--color-text);
+  padding: 10px 14px;
+  border-radius: var(--radius-comfortable);
+  border: 1px solid var(--border-primary);
+}
+.btn-primary:hover {
+  color: var(--color-error);
+  background: var(--color-surface-400);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--radius-comfortable);
+}
+.btn-accent:hover {
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  background: rgba(38, 37, 30, 0.06);
+  color: var(--color-text-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-comfortable);
+}
+.btn-ghost:hover {
+  color: var(--color-error);
+  background: rgba(38, 37, 30, 0.1);
+}
+
+.btn-icon {
+  background: var(--color-surface-300);
+  color: var(--color-text);
+  padding: 8px;
+  border-radius: var(--radius-comfortable);
+  border: 1px solid var(--border-primary);
+  width: 36px;
+  height: 36px;
+}
+.btn-icon:hover {
+  color: var(--color-error);
+  background: var(--color-surface-400);
+}
+
+/* ─── Input Base ─────────────────────────────────────────── */
+.input {
+  background: var(--color-surface-100);
+  color: var(--color-text);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-comfortable);
+  padding: 7px 10px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.33;
+  width: 100%;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.input:focus {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-focus);
+}
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* ─── Card ───────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface-400);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-comfortable);
+}
